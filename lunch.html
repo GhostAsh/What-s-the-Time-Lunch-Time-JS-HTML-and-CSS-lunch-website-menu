@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/html.html to edit this template
+-->
+<html>
+    <head>
+        <title>Lunch Menu</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script type="text/javascript">
+
+            function addInfo() {
+                var name = document.getElementById('name').value;
+                document.getElementById('customer_name').innerHTML = name;
+
+                var phone = document.getElementById('phone').value;
+                document.getElementById('phone_number').innerHTML = phone;
+            }
+
+            function addSandwich() {
+
+                for (var i = 0; i < 6; i++) {
+                    var sandwich = document.getElementById('sandwich' + i);
+                    if (sandwich.checked) {
+                        document.getElementById('sandwiches').innerHTML = sandwich.value;
+                    }
+                }
+            }
+
+            function addSides() {
+                var side1 = "";
+                var side2 = "";
+
+                var count = 0; // To track how many sides are selected
+
+                for (var i = 1; i <= 6; i++) {
+                    var sideCheckbox = document.getElementById('side' + i);
+
+                    if (sideCheckbox.checked) {
+                        count++;
+                        if (count === 1) {
+                            side1 = sideCheckbox.value;
+                        } else if (count === 2) {
+                            side2 = sideCheckbox.value;
+                            break; // Stop once two sides are selected
+                        }
+                    }
+                }
+
+                document.getElementById('sides1').innerHTML = side1 || "No side selected";
+                document.getElementById('sides2').innerHTML = side2 || "No second side selected";
+            }
+
+            function addDrinks() {
+
+                for (var i = 0; i < 7; i++) {
+                    var drink = document.getElementById('drink' + i);
+                    if (drink.checked) {
+                        document.getElementById('drinks').innerHTML = drink.value;
+                    }
+                }
+            }
+
+            function refresh() {
+                document.getElementById('customer_name').innerHTML = '&nbsp;';
+                document.getElementById('phone_number').innerHTML = '&nbsp;';
+                document.getElementById('sandwiches').innerHTML = '&nbsp;';
+                document.getElementById('sides1').innerHTML = '&nbsp;';
+                document.getElementById('sides2').innerHTML = '&nbsp;';
+                document.getElementById('drinks').innerHTML = '&nbsp;';
+            }
+        </script>
+        <style>
+            body {
+                font-family: cursive;
+            }
+
+            main {
+                margin: 20px auto;
+                width: 70%;
+                padding: 10px;
+                background-color: #f9f4ef;
+                border-radius: 10px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            }
+
+            header {
+                text-align: center;
+                background-color: burlywood;
+            }
+
+            footer {
+                text-align: center;
+            }
+
+            fieldset {
+                border: 6px solid burlywood;
+                padding-top: 0;
+            }
+
+            textarea {
+                border: 4px solid burlywood;
+            }
+
+            input[type="button"]:hover {
+                cursor: pointer;
+                background-color: burlywood;
+            }
+
+            input[type="submit"]:hover {
+                cursor: pointer;
+                background-color: burlywood;
+            }
+
+            input[type="reset"]:hover {
+                cursor: pointer;
+                background-color: burlywood;
+            }
+
+            input[type="text"]:hover {
+                background-color: burlywood;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>Whats the Time? Lunch Time!</h1>
+        </header>
+        <main>
+            <h2>Lunch Menu</h2>
+            <form method="post" action="mailto:ashleyfitch01@gmail.com?subject=Lunch Order" enctype="text/plain">
+                <fieldset>
+                    <legend>Your Information</legend>
+                    <h3>Enter then following information.</h3>
+                    <label>Your name:</label>
+                    <input type="text" id="name" name="name">
+
+                    <p>We will call you as soon as your order is ready!</p>
+
+                    <label>Phone:</label>
+                    <input type="text" id="phone" name="phone"><br/>
+                    <input type="button" id="info" name="info" value="Add Info" onclick="addInfo()">
+                </fieldset>
+                <fieldset>
+                    <legend>Sandwiches</legend>
+                    <h3>Pick your sandwich.</h3>
+                    <label><input type="radio" name="sandwich" id="sandwich0" value="Chicken & Tomato Sandwich">Chicken & Tomato Sandwich</label><br/>
+                    <label><input type="radio" name="sandwich" id="sandwich1" value="Chicken & Garlic Bun Sandwich">Chicken & Garlic Bun Sandwich</label><br/>
+                    <label><input type="radio" name="sandwich" id="sandwich2" value="Smoked Pork & Cheese Sandwich">Smoked Pork & Cheese Sandwich</label><br/>
+                    <label><input type="radio" name="sandwich" id="sandwich3" value="Grilled Cheese Sandwich">Grilled Cheese Sandwich</label><br/>
+                    <label><input type="radio" name="sandwich" id="sandwich4" value="Grilled Chicken & Cheese Sandwich">Grilled Chicken & Cheese Sandwich</label><br/>
+                    <input type="button" name="add" id="add" value="Add Sandwich" onclick="addSandwich()">
+                </fieldset>
+                <fieldset>
+                    <legend>Sides</legend>
+                    <h3>Pick your side dishes (2).</h3>
+                    <label><input type="checkbox" name="sides" id="side1" value="Tomato Soup">Tomato Soup</label><br/>
+                    <label><input type="checkbox" name="sides" id="side2" value="Mushroom Soup">Mushroom Soup</label><br/>
+                    <label><input type="checkbox" name="sides" id="side3" value="Chicken Soup">Chicken Soup</label><br/>
+                    <label><input type="checkbox" name="sides" id="side4" value="Beef Stew">Beef Stew</label><br/>
+                    <label><input type="checkbox" name="sides" id="side5" value="Chicken Salad">Chicken Salad</label><br/>
+                    <label><input type="checkbox" name="sides" id="side6" value="Crispy Curly Fries">Crispy Curly Fries</label><br/>
+                    <input type="button" name="Sides" id="Sides" value="Add Sides" onclick="addSides()">
+                </fieldset>
+                <fieldset>
+                    <legend>Drinks</legend>
+                    <h3>Pick your drink.</h3>
+                    <label><input type="radio" name="drink" id="drink0" value="Coke">Coke</label><br/>
+                    <label><input type="radio" name="drink" id="drink1" value="Tea">Tea</label><br/>
+                    <label><input type="radio" name="drink" id="drink2" value="Pepsi">Pepsi</label><br/>
+                    <label><input type="radio" name="drink" id="drink3" value="Dr. Pepper">Dr. Pepper</label><br/>
+                    <label><input type="radio" name="drink" id="drink4" value="Root Beer">Root Beer</label><br/>
+                    <label><input type="radio" name="drink" id="drink5" value="Coke Zero">Coke Zero</label><br/>
+                    <label><input type="radio" name="drink" id="drink6" value="Diet Root Beer">Diet Root Beer</label><br/>
+                    <input type="button" name="addDrink" id="addDrink" value="Add Drink" onclick="addDrinks()">
+                </fieldset>
+                <div>
+                    <p id="change">
+                        Name: -- <span id="customer_name">&nbsp;</span>--<br/>
+                        Phone: --<span id="phone_number">&nbsp;</span>--<br/>
+                        Sandwich: --<span id="sandwiches">&nbsp;</span>--<br/>
+                        First side dish: --<span id="sides1">&nbsp;</span>--<br/>
+                        Second side dish: --<span id="sides2">&nbsp;</span>--<br/>
+                        Drink: --<span id="drinks">&nbsp;</span>--
+                    </p>
+                </div>
+                <section>
+                    <h3>Comments, questions, or concerns? Let us know!</h3>
+                    <textarea rows = "6" cols = "58"></textarea>
+                </section>
+                <input type="submit" value="Submit">
+                <input type="reset" value="Start Over" onclick="refresh()">
+            </form>
+            <footer>
+                <br>
+                Copyright &copy; 2025 Ashley T. Fitch <br>
+            </footer>
+        </main>
+    </body>
+</html>
